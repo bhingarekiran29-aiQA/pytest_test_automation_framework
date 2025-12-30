@@ -1,0 +1,66 @@
+trigger: none   # no CI trigger, only scheduled
+
+schedules:
+  - cron: "30 1 * * *"   # daily at 7 AM IST (1:30 UTC)
+    displayName: Daily UI Automation Run
+    branches:
+      include:
+        - main
+    always: true
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  TEST_ENV: 'qa'
+
+steps:
+# -------------------------------
+# Setup Python
+# -------------------------------
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.11'
+
+# -------------------------------
+# Install Dependencies
+# -------------------------------
+- script: |
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+  displayName: 'Install dependencies'
+
+# -------------------------------
+# Run Tests
+# -------------------------------
+- script: |
+    pytest --env=$(TEST_ENV) --alluredir=allure-results
+  displayName: 'Run Pytest UI Tests'
+  continueOnError: true   # important: report should generate even if tests fail
+
+# -------------------------------
+# Run Tests in parallel
+# -------------------------------
+
+- script: |
+    pytest -n auto --env=$(TEST_ENV) --alluredir=allure-results
+  displayName: 'Run Pytest UI Tests (Parallel)'
+  continueOnError: true
+  
+# -------------------------------
+# Generate Allure Report
+# -------------------------------
+- script: |
+    curl -o allure.tgz -Ls https://github.com/allure-framework/allure2/releases/download/2.25.0/allure-2.25.0.tgz
+    tar -xzf allure.tgz
+    ./allure-2.25.0/bin/allure generate allure-results --clean -o allure-report
+  displayName: 'Generate Allure Report'
+
+# -------------------------------
+# Publish Allure Report
+# -------------------------------
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: 'allure-report'
+    artifact: 'AllureReport'
+    publishLocation: 'pipeline'

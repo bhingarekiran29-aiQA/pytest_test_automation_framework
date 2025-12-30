@@ -1,0 +1,8 @@
+pytest
+selenium
+python-dotenv
+pyyaml
+allure-pytest
+openpyxl
+pytest-xdist # for parallel execution
+pytest-rerunfailures
