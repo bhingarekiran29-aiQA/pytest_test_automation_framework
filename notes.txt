@@ -15,77 +15,13 @@ All retries are clearly shown in Allure, ensuring transparency and preventing ma
 
 PYTEST UI AUTOMATION FRAMEWORK – INTERVIEW CHEAT SHEET (Q&A)
 
-1. Can you explain your automation framework?
-I have built a Pytest-based UI automation framework using Selenium and Page Object Model.
-It supports environment-based execution, data-driven testing from Excel, parallel execution,
-retry logic for flaky tests, soft assertions, Allure reporting with screenshots, and CI/CD
-integration using Azure DevOps with scheduled runs.
-
-2. Why did you choose Pytest?
+1. Why did you choose Pytest?
 Pytest is lightweight, flexible, and supports fixtures, parametrization, plugins for parallel
 execution, retries, and seamless CI/CD integration.
 
-3. How do you manage different environments?
-I use YAML configuration files for each environment and a Pytest command-line option (--env)
-to dynamically load the required environment.
-
-4. How is Page Object Model implemented?
-Each page has its own class with locators defined at the top and actions as methods.
-Tests interact only with page methods, not Selenium directly.
-
-5. How do you handle test data?
-The framework is data-driven. Test data is stored in Excel files and read using a utility
-class. Pytest parametrization runs tests for multiple datasets automatically.
-
-6. How is the browser initialized?
-Browser initialization is handled using a Pytest fixture. Each test gets its own WebDriver
-instance to support isolation and parallel execution.
-
-7. How do you support headless execution?
+2. How do you support headless execution?
 Headless mode is controlled using environment variables. Locally tests run in UI mode,
 and in CI they run headless automatically.
-
-8. How do you generate reports?
-Allure reporting is integrated to generate rich HTML reports with steps, screenshots,
-retries, and failure details.
-
-9. How do you capture screenshots on failure?
-Screenshots are automatically captured in the driver fixture and attached to Allure
-reports whenever a test fails.
-
-10. How do you run tests in parallel?
-Parallel execution is implemented using pytest-xdist with -n auto, allowing tests to run
-across multiple CPU cores.
-
-11. How do you handle flaky tests?
-Retry logic is implemented using pytest-rerunfailures. Only failed tests are retried,
-and retries are visible in Allure reports.
-
-12. Do you use soft assertions?
-Yes, soft assertions are implemented using pytest-check to validate multiple UI elements
-without stopping test execution.
-
-13. How is CI/CD implemented?
-The framework is integrated with Azure DevOps using YAML pipelines. Tests are executed
-automatically and reports are published as pipeline artifacts.
-
-14. How do you schedule daily execution?
-Azure DevOps pipelines use cron scheduling to trigger daily test runs automatically.
-
-15. How do stakeholders receive reports?
-Allure reports are published as pipeline artifacts, and stakeholders receive email
-notifications with links via Azure DevOps notifications.
-
-16. How do you handle secrets?
-Secrets are stored in .env files and excluded from version control using .gitignore.
-
-17. Is the framework scalable?
-Yes, new pages, tests, environments, and datasets can be added without modifying the
-existing framework structure.
-
-FINAL SUMMARY:
-This is a production-ready Pytest UI automation framework with POM, data-driven testing,
-parallel execution, retry logic, soft assertions, Allure reporting, and Azure DevOps CI/CD.
 
 PYTEST INTERVIEW QUESTIONS & ANSWERS
 
@@ -93,28 +29,12 @@ PYTEST INTERVIEW QUESTIONS & ANSWERS
 Pytest is a Python testing framework used for unit, integration, and automation testing. 
 It is simple to use, supports fixtures, parameterization, plugins, and has excellent reporting and CI/CD support.
 
-2. Why use Pytest over unittest?
-- Less boilerplate code
-- Powerful fixture mechanism
-- Easy parameterization
-- Large plugin ecosystem
-- Better readability and scalability
-
-3. What are Pytest fixtures?
-Fixtures are reusable functions used to set up and tear down test resources like browsers, DB connections, or test data.
-
 4. What are fixture scopes?
-- function (default)
-- class
-- module
-- session
+- function (default), class, module, session
 
 5. What is conftest.py?
 conftest.py is a configuration file where shared fixtures and hooks are defined. 
 Pytest auto-detects it—no import needed.
-
-6. What is parameterization in Pytest?
-It allows running the same test with multiple data sets.
 
 7. What are Pytest markers?
 Markers are used to group and selectively run tests.
@@ -131,51 +51,14 @@ Code before yield is setup, and code after yield is teardown.
 11. How do you share data between tests?
 Using fixtures or parameterization.
 
-12. What is pytest_addoption?
-Used to add custom command-line options.
-
 13. How do you skip tests?
 Using @pytest.mark.skip or skipif.
 
 14. What is xfail?
 Marks tests expected to fail.
 
-15. How do you retry failed tests?
-Using pytest-rerunfailures.
-
-16. How do you handle flaky tests?
-By retries, explicit waits, isolation, and reporting analysis.
-
-17. How do you implement soft assertions?
-Using pytest-check.
-
-18. How do you capture screenshots on failure?
-Using fixtures/hooks and attaching to reports.
-
-19. How does Pytest integrate with Allure?
-Using allure-pytest plugin.
-
-20. How do you run tests in CI/CD?
-By integrating Pytest commands into pipelines.
-
-21. How do you schedule Pytest runs?
-Using cron scheduling in CI tools.
-
-22. How do you manage secrets?
-Using environment variables or .env files.
-
-23. How do you structure a Pytest framework?
-tests/, pages/, utils/, config/, conftest.py
-
-24. How do you reduce execution time?
-Parallel execution, headless mode, smart selection.
-
-25. What plugins have you used?
-pytest-xdist, pytest-rerunfailures, allure-pytest, pytest-check
-
 #### 🧠 What EXACTLY is a Pytest Fixture?
 A Pytest fixture is a reusable function that controls setup, data, or state for a test. 
-It is NOT just an annotation like TestNG.
 
 ✅ What a Fixture IS
 Think of a fixture as: A small, reusable function that Pytest injects into your test when needed.
@@ -184,52 +67,27 @@ You request it by name, and Pytest decides when to run it.
 ✔ Not because of annotation timing
 ✔ Much more flexible
 
-🧠 Mental Model (VERY IMPORTANT)
-Think like this:
-Fixture = Service
-Test = Client
-Test requests service
-Pytest injects service
-Pytest manages lifecycle
-
 ### Types of Pytest Fixtures
 1️⃣ Based on Fixture Scope (MOST IMPORTANT)
 Fixture scope defines how often a fixture is executed.
 
 🔹 1. Function Scope (default)
 Runs once per test function
-
 @pytest.fixture(scope="function")
 def setup():
     print("Setup")
-
 📌 Use case: Browser setup per test
 
 🔹 2. Class Scope
 Runs once per test class
-
-@pytest.fixture(scope="class")
-def setup_class():
-    print("Setup once per class")
-
 📌 Use case: Shared state for tests in a class
 
 🔹 3. Module Scope
 Runs once per test module (.py file)
-
-@pytest.fixture(scope="module")
-def setup_module():
-    print("Setup once per module")
-
 📌 Use case: API token, DB connection per file
 
 🔹 4. Session Scope
 Runs once per entire test session
-
-@pytest.fixture(scope="session")
-def setup_session():
-    print("Setup once per session")
-
 📌 Use case: Login token, test environment setup
 
 2️⃣ Yield Fixtures (Setup + Teardown)
@@ -246,68 +104,48 @@ def driver():
 
 3️⃣ Autouse Fixtures
 Executed automatically without being explicitly requested.
-
 @pytest.fixture(autouse=True)
 def auto_setup():
     print("Runs for every test")
-
 📌 Use case: Logging, environment checks
 
 4️⃣ Parameterized Fixtures
 Run the same fixture with multiple inputs.
-
 @pytest.fixture(params=["chrome", "firefox"])
 def browser(request):
     return request.param
-
 📌 Use case: Cross-browser testing
 
 5️⃣ Indirect Fixtures
 Used when test data is passed into fixtures.
-
 @pytest.mark.parametrize("browser", ["chrome", "firefox"], indirect=True)
 def test_browser(browser):
     pass
-
 📌 Use case: Dynamic fixture configuration
 
 6️⃣ Fixture with Return Value
 Fixtures can return data.
-
 @pytest.fixture
 def test_data():
     return {"user": "admin", "pwd": "secret"}
 
 7️⃣ Request Object Fixture
 Provides access to test context.
-
 @pytest.fixture
 def info(request):
     print(request.node.name)
-
 📌 Use case: Screenshot on failure, test metadata
 
 8️⃣ Factory Fixtures (Advanced)
 Fixtures that return a function.
-
 @pytest.fixture
 def user_factory():
     def create_user(name):
         return f"User {name}"
     return create_user
-
 📌 Use case: Dynamic object creation
 
-🎯 Interview Summary (BEST ANSWER)
-
-“Pytest fixtures can be classified by scope—function, class, module, and session—and by behavior such as yield fixtures, 
-autouse fixtures, parameterized fixtures, and indirect fixtures. 
-They help manage setup, teardown, and test dependencies efficiently.”
-
-🏆 Bonus Interview Tip
-If asked which scope is best for UI automation:
-
-👉 Function scope
+If asked which scope is best for UI automation: 👉 Function scope
 Because each test should run in isolation.
 
 ##### 🔥 Tricky Pytest Fixture Interview Questions (With Answers)
@@ -320,26 +158,14 @@ Because each test should run in isolation.
     📌 Pytest uses the closest fixture in the directory tree.
 
 2️⃣ Can a fixture call another fixture?
-Yes. Fixtures can depend on other fixtures.
-
+Yes. Fixtures can depend on other fixtures. like with inheritance
 @pytest.fixture
 def db():
     return "DB"
-
 @pytest.fixture
 def app(db):
     return f"App with {db}"
-
 📌 Pytest resolves dependencies automatically.
-
-3️⃣ Can a fixture return a value and also do teardown?
-Answer:
-Yes, using yield.
-
-@pytest.fixture
-def resource():
-    yield "data"
-    print("teardown")
 
 4️⃣ When should you NOT use session-scoped fixtures?
 When:
@@ -377,7 +203,6 @@ Fixtures are better for resource setup, tests for data variation.
 
 9️⃣ Can a fixture be optional?
 Yes, using request.fixturename.
-
 def test_example(request):
     if "db" in request.fixturenames:
         pass
@@ -389,7 +214,6 @@ Slower execution
 
 1️⃣1️⃣ Can fixtures be used inside classes?
 Yes.
-
 class TestDemo:
     def test_one(self, driver):
         pass
@@ -425,16 +249,6 @@ Pytest fixtures are resolved using dependency injection.
 Their scope, execution order, and interaction with parallel execution are critical for building stable automation frameworks.
 
 #### 🔄 Pytest Fixture Execution Flow
-
-🔁 Execution Order (VERY IMPORTANT)
-    DB setup
-    Browser setup
-    Test execution
-    Browser teardown
-    DB teardown
-
-”
-
 📝 How to Draw in Interview (30 seconds)
     Setup: A → B → Test
     Teardown: Test → B → A
@@ -458,37 +272,32 @@ They run at specific moments in the Pytest lifecycle.
 
 def pytest_addoption(parser):
     parser.addoption("--env", action="store", default="dev")
-
 👉 Used for environment selection
+You can now run pytest like this:
+pytest --env=qa
+action="store" → stores the value passed after --env
 
 2️⃣ pytest_configure: 📌 Runs once at startup
-
 def pytest_configure(config):
     print("Pytest started")
-
 👉 Used to register markers, setup global config
 
 3️⃣ pytest_collection_modifyitems: 📌 Modify collected tests
-
 def pytest_collection_modifyitems(config, items):
     for item in items:
         if "slow" in item.keywords:
             item.add_marker(pytest.mark.skip())
 
 👉 Dynamic test selection
-
 4️⃣ pytest_runtest_setup: 📌 Runs before each test
-
 def pytest_runtest_setup(item):
     print("Before test")
 
 5️⃣ pytest_runtest_call:📌 Runs during test execution
-
 def pytest_runtest_call(item):
     print("Running test")
 
 6️⃣ pytest_runtest_teardown: 📌 Runs after each test
-
 def pytest_runtest_teardown(item):
     print("After test")
 
@@ -499,23 +308,9 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     rep = outcome.get_result()
     item.rep_call = rep
-
 👉 Used for:Screenshot on failure, Logging, Allure attachment
 
-🧪 Real Example: Screenshot on Failure
-@pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_makereport(item, call):
-    outcome = yield
-    rep = outcome.get_result()
-    if rep.when == "call" and rep.failed:
-        driver = item.funcargs.get("driver")
-        if driver:
-            driver.save_screenshot("failure.png")
-
 # “Fixtures prepare test data or state, while hooks modify Pytest’s execution and reporting behavior.”
-
-What happens if a fixture fails?”
-“The test is skipped, dependent fixtures don’t execute, and teardown still runs for already initialized fixtures.”
 
 ⚠️ When NOT to Use Hooks
     For browser setup → use fixtures
@@ -537,17 +332,10 @@ pytest start
       → pytest_runtest_makereport
 pytest finish
 
-📌 Key Interview Points
-    Hooks are not for test logic
-    Use hooks for reporting & execution control
-    pytest_runtest_makereport runs 3 times (setup/call/teardown)
-    Fixtures + hooks together build scalable frameworks
-
 ##### 🏷️ Tags (Markers) Argument Handling in Pytest
 1️⃣ What are Tags in Pytest?
 “In Pytest, tags are implemented using markers.
 They are used to categorize tests so we can selectively execute them.”
-
 Examples: smoke, regression, sanity, api, ui
 
 2️⃣ How Tags Are Defined
@@ -556,10 +344,6 @@ Using markers in test files
 import pytest
 @pytest.mark.smoke
 def test_login():
-    pass
-
-@pytest.mark.regression
-def test_checkout():
     pass
 
 3️⃣ Registering Tags (VERY IMPORTANT)
@@ -572,7 +356,6 @@ markers =
     regression: regression test cases
     sanity: sanity test cases
     ui: UI tests
-
 📌 Interview tip:
 If you forget to register markers → Pytest shows warnings (bad practice).
 
@@ -614,9 +397,7 @@ def pytest_collection_modifyitems(config, items):
     for item in items:
         if tags in item.keywords:
             selected.append(item)
-
     items[:] = selected
-
 
 📌 Advanced framework-level control
 
@@ -627,33 +408,18 @@ def env_setup(request):
         print("Smoke setup")
 
 8️⃣ Tags + Skipping Logic
-@pytest.mark.skipif(
-    os.getenv("ENV") == "prod",
-    reason="Not allowed in prod"
-)
-
+@pytest.mark.skipif(os.getenv("ENV") == "prod", reason="Not allowed in prod")
 def test_delete_user():
     pass
 
 9️⃣ Tags + Parallel Execution
 “Tags work seamlessly with parallel execution.”
-
 pytest -m regression -n auto
-
 Each tagged test runs in its own worker.
 
 🔟 Tags + Allure Reporting
-
 “Tags are visible in Allure reports, making it easy to filter tests by category.”
-Allure shows:
-    marker names
-    test categories
-    execution trends
-
-🧠 Interview Golden Explanation (MEMORIZE)
-“We use Pytest markers as tags to categorize tests. 
-Tags are registered in pytest.ini and passed as command-line arguments to selectively execute smoke, regression, 
-or sanity tests locally and in CI pipelines.”
+Allure shows: marker names, test categories, execution trends
 
 🏆 Common Interview Follow-ups & Answers
 Q: Why use tags instead of folders?
@@ -661,7 +427,6 @@ Q: Why use tags instead of folders?
 
 Q: Can one test have multiple tags?
 “Yes, Pytest supports multiple markers on the same test.”
-
 @pytest.mark.smoke
 @pytest.mark.ui
 def test_login():
@@ -673,9 +438,14 @@ Q: What happens if no tag is passed?
 🚀 Final Confidence Line
 “Tags make our framework flexible and CI-friendly by enabling selective execution without code changes.”
 
+Q. Difference between yield and addfinalizer?
+yield is cleaner and more readable
+addfinalizer is useful for conditional teardown
+I prefer yield unless teardown logic depends on test outcome.
+
 ##### 🧠 “Explain Your Pytest Automation Framework” – Interview Answer
 1️⃣ High-Level Overview (START HERE)
-“I have built an end-to-end UI automation framework using Pytest and Selenium following the Page Object Model design pattern.
+I have built an end-to-end UI automation framework using Pytest and Selenium following the Page Object Model design pattern.
 The framework supports multiple environments, data-driven testing, parallel execution, retry logic for flaky tests, and Allure reporting, 
 and it is fully integrated with Azure DevOps CI/CD with scheduled execution.”
 
@@ -699,15 +469,13 @@ project-root/
 “We follow the Page Object Model where each web page has its own class.
 Locators are defined at the top, and page actions are encapsulated in methods.”
 
-class LoginPage(BasePage):
-    USERNAME = ("id", "username")
-    PASSWORD = ("id", "password")
-    LOGIN_BTN = ("id", "login")
+class ElementsPage(BasePage): 
 
-    def login(self, user, pwd):
-        self.type(self.USERNAME, user)
-        self.type(self.PASSWORD, pwd)
-        self.click(self.LOGIN_BTN)
+    TEXT_BOX_BUTTON = "//li//span[text()='Text Box']"
+    USER_NAME = "//form//input[@id='userName']"
+
+    def create_text_box(self):     
+        self.driver.find_element(By.XPATH, self.USER_NAME).send_keys("Kiran Patil")
 
 4️⃣ Fixture-Based Browser Management
 “Browser initialization is handled using Pytest fixtures.
@@ -740,6 +508,10 @@ A utility reads Excel data and feeds it into tests using Pytest parameterization
 @pytest.mark.parametrize("data", excel_data("login.xlsx"))
 def test_login(driver, data):
     login.login(data["user"], data["password"])
+
+@pytest.mark.parametrize("username,password", [("admin", "admin123")("user", "user123")])
+def test_login(username, password):
+    assert login(username, password)
 
 📌 Why Excel?: “Easy for QA/business users to manage test data.”
 
@@ -781,4 +553,21 @@ Tests run in headless mode in CI, Allure reports are published as pipeline artif
 It supports multi-environment execution, secure configuration, Excel-based data-driven testing, parallel execution, 
 retries, soft assertions, Allure reporting, and Azure DevOps CI/CD with scheduled runs.”
 
+## Capture screenshot on test failure
+import pytest
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item):
+    outcome = yield
+    rep = outcome.get_result()
 
+    if rep.when == "call" and rep.failed:
+        driver = item.funcargs['driver']
+        driver.save_screenshot("failure.png")
+
+## Implement retry logic for flaky tests
+Condition: Retry failed tests up to 2 times
+@pytest.mark.flaky(reruns=2, reruns_delay=1)
+def test_api_call():
+    assert api_call()
+
+Or using plugin: pip install pytest-rerunfailures
